@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=KavDE
+Comment=Kavryx Desktop Environment
+Exec=/usr/local/bin/kavde
+TryExec=/usr/local/bin/kavde
+Type=Application
+DesktopNames=KavDE
+X-LightDM-DesktopName=KavDE

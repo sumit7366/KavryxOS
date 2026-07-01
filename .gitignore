@@ -1,0 +1,71 @@
+# Build outputs
+build-iso/
+experimental/kavcore-experimental/build/
+*.iso
+*.img
+*.sha256
+*.o
+*.elf
+*.a
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# Logs
+*.log
+/var/log/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# AI model weights (too large for git)
+*.gguf
+*.bin
+*.ggml
+*.pt
+*.pth
+*.onnx
+usr/lib/kavai/
+
+# Secrets
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.env
+secrets/
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temp
+tmp/
+temp/
+*.tmp
+*.temp

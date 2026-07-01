@@ -1,0 +1,51 @@
+# ============================================================
+# KAVRYX OS — systemd service units
+# Place in /etc/systemd/system/ or /usr/lib/systemd/system/
+# ============================================================
+
+# ── kavshield.service ────────────────────────────────────────
+[Unit]
+Description=KavShield Security Daemon
+Documentation=https://kavryx.in/docs/kavshield
+After=network.target auditd.service
+Before=display-manager.service
+DefaultDependencies=yes
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/kavryx/security/kavshield/kavshield.py --daemon
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=30s
+TimeoutStopSec=10s
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/kavryx /var/lib/kavshield /etc/kavryx
+PrivateTmp=true
+PrivateDevices=false
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+SystemCallFilter=@system-service
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=512M
+CPUQuota=20%
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kavshield
+
+[Install]
+WantedBy=multi-user.target
+Alias=kavshield.service
